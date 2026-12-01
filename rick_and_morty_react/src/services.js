@@ -5,7 +5,13 @@ const instance = axios.create({
 });
 
 export const mainAPI = {
-    getAllCharacter() {
-        return instance.get("/character")
-    }
-}
+  getAllCharacter(page = 1) {
+    return instance.get('/character', { params: { page } });
+  },
+  getAllEpisodes(page = 1) {
+    return instance.get('/episode', { params: { page } });
+  },
+  getAllLocations(page = 1) {
+    return instance.get('/location', { params: { page } });
+  },
+};
